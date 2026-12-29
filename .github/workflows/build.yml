@@ -12,7 +12,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip -q BackPortLauncher3-FPS.zip
+      - run: unzip -q '*.zip'
+      - run: sed -i 's/minSdk 23/minSdk 24/' BackPortLauncher3-FPS/app/build.gradle
       - run: gradle assembleDebug
         working-directory: BackPortLauncher3-FPS
       - uses: actions/upload-artifact@v4
